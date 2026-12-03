@@ -13,6 +13,9 @@ from app.services.soil_sample_tag import SoilSampleTagService
 from app.services.dating_test import DatingTestService
 from app.services.restoration_record import RestorationRecordService
 from app.services.conservation_env import ConservationEnvService
+from app.services.env_exposure import EnvExposureService
+from app.services.repair_handover import RepairHandoverService
+from app.services.handover_risk import HandoverRiskService
 from app.services.ceramic_typology import CeramicTypologyService
 from app.services.daily_journal import DailyJournalService
 from app.services.survey_mapping import SurveyMappingService
@@ -33,6 +36,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "dating_test": DatingTestService(),
     "restoration_record": RestorationRecordService(),
     "conservation_env": ConservationEnvService(),
+    "env_exposure": EnvExposureService(),
+    "repair_handover": RepairHandoverService(),
+    "handover_risk": HandoverRiskService(),
     "ceramic_typology": CeramicTypologyService(),
     "daily_journal": DailyJournalService(),
     "survey_mapping": SurveyMappingService(),

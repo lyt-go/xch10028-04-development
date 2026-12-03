@@ -18,6 +18,9 @@
       </article>
     </div>
 
+    <!-- 修复移交风险核查台（暴露读数 / 跨库移交 / 风险单） -->
+    <RiskDeskPanel v-if="riskDeskKeys.includes(meta.key)" :module-key="meta.key" @changed="reload" />
+
     <!-- 探方布局图 (trench_layout) -->
     <section v-if="meta.key === 'trench_layout' && trenchGrid" class="viz-section">
       <h3>探方布局平面图</h3>
@@ -145,9 +148,11 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import RiskDeskPanel from '@/components/RiskDeskPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
+const riskDeskKeys = ['env_exposure', 'repair_handover', 'handover_risk']
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
